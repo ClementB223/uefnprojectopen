@@ -1,0 +1,67 @@
+# ============================================================
+# .gitignore for a UEFN / Unreal Editor for Fortnite + Verse repo
+# Only source code (.verse) and documentation (.md) belong here.
+# ============================================================
+
+# --- Unreal / UEFN generated folders ---
+Intermediate/
+Saved/
+DerivedDataCache/
+Binaries/
+Build/
+.urc/
+__ExternalActors__/
+__ExternalObjects__/
+
+# --- Heavy / binary Unreal assets (maps, meshes, textures, sounds...) ---
+*.uasset
+*.umap
+*.ubulk
+*.uexp
+*.upk
+*.pak
+*.utoc
+*.ucas
+*.fbx
+*.obj
+*.blend
+*.blend1
+*.wav
+*.mp3
+*.ogg
+*.mp4
+*.psd
+*.tga
+*.exr
+*.hdr
+
+# --- Generated Verse API digests (recreated by UEFN, not your code) ---
+*.digest.verse
+
+# --- UEFN project / IDE files containing local paths ---
+*.uefnproject
+*.uplugin
+*.code-workspace
+*.sln
+.vs/
+.vscode/
+.idea/
+
+# --- Secrets & personal data (never commit these) ---
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+secrets.*
+credentials.*
+
+# --- OS / editor noise ---
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+*.bak
+*.log
+~$*
