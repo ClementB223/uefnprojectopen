@@ -1,35 +1,39 @@
-# uefn-verse-modules — Open-source Verse modules for UEFN
+# uefnprojectopen — Open-source Verse modules for UEFN
 
-Reusable **Verse** code and documentation for **Unreal Editor for Fortnite (UEFN)**,
-extracted from the development of my Fortnite Creative map **[À COMPLÉTER : nom de la map]**.
+Reusable **Verse** code and documentation for **Unreal Editor for Fortnite (UEFN)**, extracted from
+the development of my Fortnite Creative islands, published under the creator code **myemerald**.
 
-> 🚧 **Status: early setup.** The repository structure is in place; Verse modules and
-> documentation are being cleaned up and added progressively.
+> 🚧 **Status: early stage.** The repository structure, license and contribution guidelines are in
+> place. Verse modules and documentation are being cleaned up and published progressively.
 
 ---
 
 ## About the map
 
-**[À COMPLÉTER : nom de la map]** ([À COMPLÉTER : island code, e.g. `0000-0000-0000`]) is a
-[À COMPLÉTER : genre — e.g. tycoon, PvP arena, deathrun…] experience built with UEFN and Verse.
+**Steal Santa's Gifts** (island code **`2234-7755-1615`**) is a casual tycoon / simulator island
+built with UEFN and Verse, tagged *casual*, *simulator*, *tycoon* and *just for fun*.
 
-[À COMPLÉTER : 2–3 sentences on the gameplay and what makes it interesting.]
+- Play it: [fortnite.com/@myemerald/2234-7755-1615](https://www.fortnite.com/@myemerald/2234-7755-1615)
+- Stats: [fortnite.gg/island/2234-7755-1615](https://fortnite.gg/island/2234-7755-1615)
+- Creator page: [fortnite.gg/creator/myemerald](https://fortnite.gg/creator/myemerald)
+
+It is one of the five islands I have built with UEFN. Their gameplay relies on systems every
+Creative map needs: score, timers, teams, player progression and custom Verse devices.
 
 ## About this project
 
-I am an independent Fortnite Creative developer, currently working full-time on my maps during a
-sabbatical year. While building [À COMPLÉTER : nombre] maps, I wrote many Verse systems and
-notes that are **not specific to my game**: score handling, timers, team logic, progression, custom
-devices, and more.
+I am an independent Fortnite Creative developer, currently working full-time on my islands during
+a sabbatical year. While building five maps, I wrote many Verse systems and notes that are
+**not specific to one game**.
 
 This repository shares those **generic building blocks** so other creators don't have to rebuild
 them from scratch. It contains **only source code (`.verse`) and documentation (`.md`)**:
-no map, no assets, no binaries. The map's own content, design and art stay private.
+no map, no assets, no binaries. The islands' own content, design and art stay private.
 
 **Goals**
 
 - Give UEFN creators clean, commented, drop-in Verse modules.
-- Document Verse patterns and pitfalls learned while shipping real maps.
+- Document Verse patterns and pitfalls learned while shipping real islands.
 - Grow a small library maintained together with the community.
 
 ---
@@ -37,15 +41,16 @@ no map, no assets, no binaries. The map's own content, design and art stay priva
 ## Modules
 
 All modules live in [`Verse/`](Verse/). Each module is self-contained and can be copied
-independently.
+independently. The first modules are being extracted from my islands and will be listed here as
+they are published, grouped by family:
 
-| Module | What it does | Status |
-|---|---|---|
-| [À COMPLÉTER] | [À COMPLÉTER] | 🚧 Coming soon |
-
-<!-- Exemple de ligne une fois les modules ajoutés :
-| [`score_manager`](Verse/score_manager/) | Tracks per-player and per-team score, fires events on change | ✅ Stable |
--->
+| Family | Scope |
+|---|---|
+| **Score** | Per-player and per-team score tracking, score events |
+| **Timers** | Countdowns, round timers, cooldowns |
+| **Teams** | Team assignment, balancing, team-wide events |
+| **Progression** | Player levels, unlocks, upgrades (tycoon / simulator style) |
+| **Custom devices** | Reusable `creative_device` classes wrapping common Fortnite devices |
 
 ---
 
@@ -61,22 +66,19 @@ Verse notes and guides, organized by theme in [`docs/`](docs/):
 6. [**Persistence & progression**](docs/06-persistence-and-progression/): persistable data, player stats, unlocks and levels.
 7. [**Debugging & performance**](docs/07-debugging-and-performance/): logging, common errors, profiling and optimization tips.
 
-<!-- Le sommaire détaillé (un lien par fichier .md) sera généré quand les docs seront ajoutées. -->
-
 ---
 
 ## Installation in a UEFN project
 
 1. **Download** this repository (`Code → Download ZIP`) or clone it:
    ```bash
-   git clone https://github.com/[À COMPLÉTER : pseudo GitHub]/uefn-verse-modules.git
+   git clone https://github.com/ClementB223/uefnprojectopen.git
    ```
-2. **Open your UEFN project** and locate its Verse folder: in UEFN, open
-   **Verse Explorer**, right-click your project → **Open in File Explorer**
+2. **Open your UEFN project** and locate its Verse folder: in UEFN, open **Verse Explorer**,
+   right-click your project → **Open in File Explorer**
    (usually `Documents/Fortnite Projects/<YourProject>/Plugins/<YourProject>/Content/`).
 3. **Copy the module folder(s)** you need from `Verse/` into that folder.
-4. In UEFN, click **Verse → Build Verse Code** (`Ctrl+Shift+B`). Fix any path errors if your
-   project uses a different module structure.
+4. In UEFN, click **Verse → Build Verse Code** (`Ctrl+Shift+B`).
 5. **Drag the module's device** from the Content Browser into your level and configure its
    `@editable` properties in the Details panel.
 
@@ -87,8 +89,7 @@ Verse notes and guides, organized by theme in [`docs/`](docs/):
 
 ## Usage example
 
-Typical pattern: reference a module's device from your own game-manager device.
-Names below are placeholders until the first modules are published.
+Typical pattern: reference devices from your own game-manager device and drive them from Verse.
 
 ```verse
 using { /Fortnite.com/Devices }
@@ -97,7 +98,7 @@ using { /Verse.org/Simulation }
 # Your own game manager, placed in the level.
 my_game_manager := class(creative_device):
 
-    # Drag the module's device onto this slot in the Details panel.
+    # Drag a Timer device from your level onto this slot in the Details panel.
     @editable
     Timer : timer_device = timer_device{}
 
@@ -113,10 +114,11 @@ Each module folder will include its own short usage example.
 ## Roadmap
 
 - [x] Repository structure, license, `.gitignore`
-- [ ] Publish the first generic Verse modules: [À COMPLÉTER]
-- [ ] Publish the Verse documentation, organized by theme
+- [ ] Publish the first generic Verse modules (score, timers, teams)
+- [ ] Publish progression and custom-device modules
+- [ ] Publish the Verse documentation written across my five islands, organized by theme
 - [ ] Add a usage example for every module
-- [ ] Add a small demo island setup guide (no assets, just device placement steps)
+- [ ] Add a demo island setup guide (no assets, just device placement steps)
 - [ ] Keep modules up to date with new UEFN / Verse releases
 - [ ] Accept community-contributed modules
 
