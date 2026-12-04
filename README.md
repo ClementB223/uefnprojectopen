@@ -52,11 +52,23 @@ they are published, grouped by family:
 | **Progression** | Player levels, unlocks, upgrades (tycoon / simulator style) |
 | **Custom devices** | Reusable `creative_device` classes wrapping common Fortnite devices |
 
+**Published modules**
+
+| Module | Family | What it does |
+|---|---|---|
+| [`kill_xp`](Verse/Progression/kill_xp/) | Progression | XP for damage dealt and eliminations, stored in a Stat Creator |
+| [`periodic_reward`](Verse/Timers/periodic_reward/) | Timers | Gives every player an item at a fixed interval, with an on-screen "+N" |
+
 ---
 
 ## Documentation
 
 Verse notes and guides, organized by theme in [`docs/`](docs/):
+
+Available now:
+- [Verse pitfalls learned while shipping islands](docs/02-verse-language/verse-pitfalls.md)
+- [Per-player UI in Verse: practical methods](docs/05-ui-and-hud/per-player-ui.md)
+
 
 1. [**Getting started**](docs/01-getting-started/): setting up UEFN, project structure, first Verse device.
 2. [**Verse language**](docs/02-verse-language/): syntax, types, failure contexts, concurrency (`spawn`, `race`, `sync`), classes and interfaces.
@@ -114,7 +126,8 @@ Each module folder will include its own short usage example.
 ## Roadmap
 
 - [x] Repository structure, license, `.gitignore`
-- [ ] Publish the first generic Verse modules (score, timers, teams)
+- [x] Publish the first generic Verse modules (progression, timers)
+- [ ] Publish score and team modules
 - [ ] Publish progression and custom-device modules
 - [ ] Publish the Verse documentation written across my five islands, organized by theme
 - [ ] Add a usage example for every module
