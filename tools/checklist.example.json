@@ -1,0 +1,6 @@
+[
+  ["Game Manager", "RoundSeconds", 390],
+  ["Game Manager", "DebugPrints", false],
+  ["Daily Reward", "TestDayLengthSeconds", 0],
+  ["Shop", "TestFreeItems", false]
+]

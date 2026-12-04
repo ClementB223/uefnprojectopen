@@ -27,8 +27,8 @@ a sabbatical year. While building five maps, I wrote many Verse systems and note
 **not specific to one game**.
 
 This repository shares those **generic building blocks** so other creators don't have to rebuild
-them from scratch. It contains **only source code (`.verse`) and documentation (`.md`)**:
-no map, no assets, no binaries. The islands' own content, design and art stay private.
+them from scratch. It contains **only source code (`.verse`), documentation (`.md`) and a small
+dependency-free Python tool** to drive UEFN through its local MCP server: no map, no assets, no binaries. The islands' own content, design and art stay private.
 
 **Goals**
 
@@ -58,6 +58,17 @@ they are published, grouped by family:
 |---|---|---|
 | [`kill_xp`](Verse/Progression/kill_xp/) | Progression | XP for damage dealt and eliminations, stored in a Stat Creator |
 | [`periodic_reward`](Verse/Timers/periodic_reward/) | Timers | Gives every player an item at a fixed interval, with an on-screen "+N" |
+| [`killstreak`](Verse/Score/killstreak/) | Score | Kills since last death, rewards (triggers) at thresholds |
+| [`group_teleport`](Verse/Teams/group_teleport/) | Teams | Sends every player to their own teleporter at once |
+| [`player_save`](Verse/Persistence/player_save/) | Progression | Safe template for persistent player data (weak_map + persistable) |
+| [`item_refresh`](Verse/CustomDevices/item_refresh/) | Custom devices | Keeps an item "infinite" by swapping it for a fresh copy |
+| [`cinematic_freeze`](Verse/CustomDevices/cinematic_freeze/) | Custom devices | Plays a cinematic with the player frozen and hidden |
+| [`outlined_text`](Verse/UI/outlined_text/) | UI | Outlined text widget readable on any background |
+| [`number_format`](Verse/Utils/number_format/) | Utils | `1250` -> `1.2K`, `3400000` -> `3.4M` |
+| [`player_maps`](Verse/Utils/player_maps/) | Utils | Per-player map helpers and leaderboard sorting |
+
+**Tool:** [`tools/uefn_mcp.py`](tools/uefn_mcp.py): build Verse, find actors, read / write device properties and run a
+pre-publish checklist from the command line, through UEFN's local MCP server.
 
 ---
 
@@ -65,18 +76,24 @@ they are published, grouped by family:
 
 Verse notes and guides, organized by theme in [`docs/`](docs/):
 
-Available now:
-- [Verse pitfalls learned while shipping islands](docs/02-verse-language/verse-pitfalls.md)
-- [Per-player UI in Verse: practical methods](docs/05-ui-and-hud/per-player-ui.md)
-
-
-1. [**Getting started**](docs/01-getting-started/): setting up UEFN, project structure, first Verse device.
-2. [**Verse language**](docs/02-verse-language/): syntax, types, failure contexts, concurrency (`spawn`, `race`, `sync`), classes and interfaces.
-3. [**Devices**](docs/03-devices/): writing `creative_device` classes, `@editable` properties, binding to Fortnite devices and events.
-4. [**Game systems**](docs/04-game-systems/): score, timers, rounds, teams, spawning, elimination handling.
-5. [**UI & HUD**](docs/05-ui-and-hud/): Verse UI widgets, HUD messages, player-specific UI.
-6. [**Persistence & progression**](docs/06-persistence-and-progression/): persistable data, player stats, unlocks and levels.
-7. [**Debugging & performance**](docs/07-debugging-and-performance/): logging, common errors, profiling and optimization tips.
+1. **Getting started**: [a workflow for UEFN projects that ship](docs/01-getting-started/project-workflow.md)
+2. **Verse language**: [pitfalls learned while shipping islands](docs/02-verse-language/verse-pitfalls.md) ·
+   [time, loops and concurrency](docs/02-verse-language/time-and-concurrency.md)
+3. **Devices**: [tags instead of `@editable`](docs/03-devices/tags-instead-of-editables.md) ·
+   [device gotchas](docs/03-devices/device-gotchas.md)
+4. **Game systems**: [who gets the kill? elimination credit](docs/04-game-systems/elimination-credit.md) ·
+   [designing a tycoon / collection loop](docs/04-game-systems/tycoon-loop.md)
+5. **UI & HUD**: [per-player UI](docs/05-ui-and-hud/per-player-ui.md) ·
+   [UI that survives translation](docs/05-ui-and-hud/translation-friendly-ui.md) ·
+   [menus, UMG and player input](docs/05-ui-and-hud/umg-menus-and-input.md)
+6. **Persistence & progression**: [persistable data rules for live islands](docs/06-persistence-and-progression/persistable-data-rules.md)
+7. **Debugging & performance**: [validation errors](docs/07-debugging-and-performance/validation-errors.md) ·
+   [performance lessons](docs/07-debugging-and-performance/performance.md)
+8. **UEFN MCP (automation)**: [the local MCP protocol](docs/08-uefn-mcp/01-mcp-protocol.md) ·
+   [everyday MCP recipes](docs/08-uefn-mcp/02-mcp-recipes.md)
+9. **Assets pipeline**: [from Blender to UEFN](docs/09-assets-pipeline/blender-to-uefn.md) ·
+   [custom sounds](docs/09-assets-pipeline/audio.md)
+10. **Publishing**: [checklist and lessons](docs/10-publishing/publishing-checklist.md)
 
 ---
 
@@ -127,10 +144,11 @@ Each module folder will include its own short usage example.
 
 - [x] Repository structure, license, `.gitignore`
 - [x] Publish the first generic Verse modules (progression, timers)
-- [ ] Publish score and team modules
-- [ ] Publish progression and custom-device modules
-- [ ] Publish the Verse documentation written across my five islands, organized by theme
-- [ ] Add a usage example for every module
+- [x] Publish score, team, persistence, UI and custom-device modules
+- [x] Publish the first method guides (Verse, devices, UI, persistence, MCP automation, assets, publishing)
+- [x] Add a usage example for every module
+- [ ] Publish more systems: daily rewards, quests, leaderboards, shop
+- [ ] Publish the rest of the Verse documentation written across my five islands
 - [ ] Add a demo island setup guide (no assets, just device placement steps)
 - [ ] Keep modules up to date with new UEFN / Verse releases
 - [ ] Accept community-contributed modules
